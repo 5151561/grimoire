@@ -37,8 +37,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import io.grimoire.app.R
 import io.grimoire.app.ui.icon.AppIcons
 import io.grimoire.app.ui.icon.AutoStories
 import io.grimoire.app.ui.icon.Info
@@ -101,27 +103,28 @@ private fun WelcomeStep(onNext: () -> Unit) {
         }
         Spacer(Modifier.height(24.dp))
         Text(
-            "Hello 👋",
+            stringResource(R.string.onboarding_hello),
             style = MaterialTheme.typography.headlineMedium,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            "Welcome to Grimoire",
+            stringResource(R.string.onboarding_welcome_title),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(16.dp))
         Text(
-            "Your open-source home for web novels — build a library, browse sources " +
-                "through extensions, and read offline. Let's get a couple of things set up.",
+            stringResource(R.string.onboarding_welcome_body),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(32.dp))
-        Button(onClick = onNext, modifier = Modifier.fillMaxWidth()) { Text("Get started") }
+        Button(onClick = onNext, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.onboarding_get_started))
+        }
     }
 }
 
@@ -150,15 +153,13 @@ private fun ConsentStep(
         )
         Spacer(Modifier.height(16.dp))
         Text(
-            "Help improve Grimoire",
+            stringResource(R.string.onboarding_consent_title),
             style = MaterialTheme.typography.headlineSmall,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            "Grimoire can send anonymous diagnostics to help fix crashes and understand " +
-                "which features are used. No personal data, no novel titles or links — and " +
-                "you can change this anytime in Settings. Everything is off unless you turn it on.",
+            stringResource(R.string.onboarding_consent_body),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -167,15 +168,15 @@ private fun ConsentStep(
 
         ListItem(
             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-            headlineContent = { Text("Send crash reports") },
-            supportingContent = { Text("Anonymous stack traces when the app crashes") },
+            headlineContent = { Text(stringResource(R.string.privacy_crash_reports)) },
+            supportingContent = { Text(stringResource(R.string.privacy_crash_reports_summary)) },
             trailingContent = { Switch(checked = crashReports, onCheckedChange = onCrashReports) },
             modifier = Modifier.clickable { onCrashReports(!crashReports) },
         )
         ListItem(
             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-            headlineContent = { Text("Send anonymous usage analytics") },
-            supportingContent = { Text("Which features get used, to guide what to build") },
+            headlineContent = { Text(stringResource(R.string.privacy_usage_analytics)) },
+            supportingContent = { Text(stringResource(R.string.privacy_usage_analytics_summary)) },
             trailingContent = { Switch(checked = usageAnalytics, onCheckedChange = onUsageAnalytics) },
             modifier = Modifier.clickable { onUsageAnalytics(!usageAnalytics) },
         )
@@ -185,8 +186,10 @@ private fun ConsentStep(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            TextButton(onClick = onBack) { Text("Back") }
-            Button(onClick = onContinue, modifier = Modifier.weight(1f)) { Text("Continue") }
+            TextButton(onClick = onBack) { Text(stringResource(R.string.action_back)) }
+            Button(onClick = onContinue, modifier = Modifier.weight(1f)) {
+                Text(stringResource(R.string.onboarding_continue))
+            }
         }
     }
 }
